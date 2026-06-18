@@ -134,4 +134,4 @@ This project was built as part of a structured self-study curriculum covering SQ
 
 ---
 
-*Built independently as part of a Data Analyst → Data Engineer transition.*
+*Built independently as part of learning by #DABelajar. (using ai as assistant)*
