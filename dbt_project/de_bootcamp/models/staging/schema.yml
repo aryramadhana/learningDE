@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Staging model untuk data transaksi yang sudah dibersihkan"
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Customer identifier"
+        tests:
+          - not_null
+
+      - name: spending_category
+        description: "Spending category berdasarkan amount"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['low', 'medium', 'high']
+
+      - name: amount_idr
+        description: "Transaction amount in IDR"
+        tests:
+          - not_null
+
+      - name: city
+        description: "Customer city"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Jakarta', 'Bandung', 'Surabaya', 'Medan', 'Makassar', 'Semarang', 'Palembang', 'Tangerang', 'Depok', 'Bekasi']

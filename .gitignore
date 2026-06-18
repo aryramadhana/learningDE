@@ -1,0 +1,64 @@
+# ==========================================
+# CREDENTIALS & SECRETS — JANGAN PERNAH COMMIT
+# ==========================================
+*.json
+!package.json
+!package-lock.json
+keyfile.json
+*-keyfile.json
+learning-de-*.json
+.env
+*.env
+profiles.yml
+
+# ==========================================
+# DBT
+# ==========================================
+dbt_packages/
+target/
+logs/
+.user.yml
+
+# ==========================================
+# AIRFLOW
+# ==========================================
+logs/
+plugins/__pycache__/
+airflow.db
+airflow.cfg
+standalone_admin_password.txt
+*.pid
+
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+venv_*/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# ==========================================
+# DATA FILES — terlalu besar / sensitif untuk repo
+# ==========================================
+*.csv
+*.parquet
+output/
+data/raw/
+data/processed/
+
+# ==========================================
+# OS / EDITOR
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ==========================================
+# DOCKER
+# ==========================================
+docker-compose.override.yaml

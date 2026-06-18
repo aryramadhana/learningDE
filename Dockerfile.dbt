@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+RUN pip install \
+    dbt-bigquery==1.7.0 \
+    google-cloud-bigquery==3.11.4
+
+WORKDIR /dbt
+
+ENTRYPOINT ["dbt"]

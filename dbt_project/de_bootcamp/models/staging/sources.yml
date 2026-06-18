@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: learning_DE
+    project: learning-de-495608
+    dataset: learning_DE
+    tables:
+      - name: transactions_clean
+        description: "Cleaned transactions data from Mini Project 1"
+        columns:
+          - name: order_id
+            description: "Unique order identifier"
+          - name: customer_id
+            description: "Customer identifier"
+          - name: status
+            description: "Order status"
+          - name: order_date
+            description: "Date of order"
+          - name: amount_clean
+            description: "Cleaned transaction amount in IDR"
+          - name: amount_usd
+            description: "Transaction amount in USD"
+          - name: spending_category
+            description: "low / medium / high"
+          - name: city
+            description: "Customer city"

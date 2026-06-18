@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: fct_transactions
+    description: "Fact table berisi transaksi completed yang sudah bersih, siap untuk analisis"
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Customer identifier"
+        tests:
+          - not_null
+      - name: product_id
+        description: "Product identifier"
+        tests:
+          - not_null
+      - name: amount_idr
+        description: "Transaction amount in IDR"
+        tests:
+          - not_null
+      - name: spending_category
+        description: "Spending category: low, medium, high"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['low', 'medium', 'high']
+
+  - name: mart_city_summary
+    description: "Summary agregasi transaksi per region per bulan"
+    columns:
+      - name: city
+        description: "Nama kota"
+        tests:
+          - not_null
+      - name: region
+        description: "Region geografis"
+        tests:
+          - not_null
+      - name: total_orders
+        description: "Total jumlah order"
+        tests:
+          - not_null
+      - name: total_amount_idr
+        description: "Total nilai transaksi dalam IDR"
+        tests:
+          - not_null

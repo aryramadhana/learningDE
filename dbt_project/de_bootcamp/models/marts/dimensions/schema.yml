@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Dimension table customer dengan enrichment region dan segment"
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier"
+        tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: "Nama customer"
+        tests:
+          - not_null
+      - name: city
+        description: "Kota customer"
+        tests:
+          - not_null
+      - name: region
+        description: "Region customer: Jabodetabek, Jawa Barat, Jawa Timur & Tengah, Luar Jawa"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Jabodetabek', 'Jawa Barat', 'Jawa Timur & Tengah', 'Luar Jawa']
+      - name: customer_segment
+        description: "Segmen customer: loyal, regular, new"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['loyal', 'regular', 'new']
+
+  - name: dim_products
+    description: "Dimension table produk dengan kategori dan price tier"
+    columns:
+      - name: product_id
+        description: "Unique product identifier"
+        tests:
+          - unique
+          - not_null
+      - name: category
+        description: "Kategori produk"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Electronics', 'Fashion', 'Food & Beverage', 'Home & Living']
+      - name: price_tier
+        description: "Tier harga: High, Medium, Low"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['High', 'Medium', 'Low']
